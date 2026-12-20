@@ -5,19 +5,23 @@
 <title>דרפיט – חיובי כושר</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#0b0d10;--card:#151a20;--fg:#f2f5f7;--mut:#9aa7b3;--acc:#c6ff00;--acc2:#ff3d6e;--line:#2a3540;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-:root:root:root{--bg:#0b0d10;--card:#151a20;--fg:#f2f5f7;--mut:#9aa7b3;--acc:#c6ff00;--acc2:#ff3d6e;--line:#2a3540}
+:root{--bg:#0b0d10;--fg:#f2f5f7;--mut:#9aa7b3;--acc:#c6ff00;--acc2:#ff3d6e;--line:#2a3540;color-scheme:dark;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--fg);font-family:"Heebo","Assistant",system-ui,sans-serif;max-width:520px;margin-inline:auto;padding:16px 16px 110px;background:radial-gradient(circle at 85% -5%,rgba(198,255,0,.16),transparent 40%),radial-gradient(circle at 0% 100%,rgba(255,61,110,.16),transparent 45%),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px),#0b0d10;background-attachment:fixed}
 body::before{content:"🏋️";position:fixed;left:-30px;bottom:80px;font-size:220px;opacity:.05;transform:rotate(-15deg);pointer-events:none}
 h1{font-size:34px;margin:8px 0 2px;font-weight:900;font-style:italic;letter-spacing:-1px}h1 b{color:var(--acc)}
 .sub{color:var(--mut);margin:0 0 14px}
+a{color:var(--acc)}
 .card{background:linear-gradient(160deg,#1b232b,#12171c);border:1px solid var(--line);border-inline-start:4px solid var(--acc);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;margin-bottom:10px;font-family:inherit}
 button,.btn{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--acc);color:#0b0d10;font-weight:900;font-size:16px;font-family:inherit;text-align:center;cursor:pointer;margin-top:8px}
-.btn.sec,button.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button.sec,.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
 button.no{background:var(--acc2);color:#fff}
 button:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.chip{display:inline-block;width:auto;margin:0;padding:7px 11px;font-size:14px;border-radius:99px;background:transparent;color:var(--fg);border:1px solid var(--line);font-weight:700;cursor:pointer}
+.chip.on{background:var(--acc);color:#0b0d10}
+label.chip input,label.btn input{display:none}
 .big{font-size:42px;font-weight:900;color:var(--acc);line-height:1}
 .cd{font-variant-numeric:tabular-nums;font-weight:900;color:var(--acc2)}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
@@ -27,17 +31,16 @@ button:disabled{opacity:.5}
 .out{opacity:.5}
 .bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--acc)}
 .msg{color:var(--mut);font-size:14px;margin:8px 0 0}.err{color:var(--acc2)}
-label.btn input{display:none}
 .log{font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}.log small{color:var(--mut);display:block;font-size:11px}.log:last-child{border:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two div div{padding:3px 0;font-size:15px}
 .turn{background:var(--acc);color:#0b0d10;border-radius:14px;padding:10px 14px;font-weight:900;margin-bottom:12px;box-shadow:0 0 22px rgba(198,255,0,.35)}
+.th{max-height:70px;border-radius:8px;vertical-align:middle;margin-inline-start:6px}
 #toast{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:496px;margin:auto;background:var(--acc2);color:#fff;padding:12px 14px;border-radius:14px;font-weight:800;z-index:9;display:none}
-#nav{position:fixed;bottom:0;left:0;right:0;z-index:8;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(12,15,18,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-#nav .in{display:flex;max-width:520px;margin:auto;gap:4px}
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:8;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(12,15,18,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+#nav .in{display:flex;max-width:520px;margin:auto;gap:3px}
 #nav button{margin:0;flex:1;background:transparent;color:var(--mut);padding:6px 0;font-size:11px;font-weight:700;border-radius:12px;position:relative}
 #nav button span{display:block;font-size:21px}
 #nav button.on{color:#0b0d10;background:var(--acc)}
-#nav i{position:absolute;top:2px;left:28%;min-width:9px;height:9px;border-radius:9px;background:var(--acc2)}
+#nav i{position:absolute;top:2px;left:28%;width:9px;height:9px;border-radius:9px;background:var(--acc2)}
 </style>
 </head>
 <body>
@@ -48,64 +51,183 @@ label.btn input{display:none}
 <nav id="nav"><div class="in"></div></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-// ====== הגדרות: להדביק כאן את הערכים מ-Supabase (Settings > API) ======
 const SUPABASE_URL="https://mitpbvafnwkztvmswwnr.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable__TvU45nMSqH1U6smhl23gA_7mrDa435";
-// =====================================================================
-function makeDb(){
-  const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-  const snap=row=>({exists:!!row,data:()=>row&&row.doc});
-  return{doc(p){const c=p.split("/")[1];return{
-    async get(){const{data,error}=await sb.from("games").select("doc").eq("code",c).maybeSingle();if(error)throw error;return snap(data)},
-    async set(o){const{error}=await sb.from("games").upsert({code:c,doc:o,updated_at:new Date().toISOString()});if(error)throw error},
-    onSnapshot(cb){let last="",dead=false;
-      const push=row=>{const k=JSON.stringify(row&&row.doc);if(k!==last){last=k;cb(snap(row))}};
-      const poll=async()=>{if(dead)return;try{const{data}=await sb.from("games").select("doc").eq("code",c).maybeSingle();if(data)push(data)}catch(e){}};
-      poll();const iv=setInterval(poll,15000);
-      const ch=sb.channel("g-"+c).on("postgres_changes",{event:"*",schema:"public",table:"games",filter:"code=eq."+c},p=>{if(p.new&&p.new.doc)push(p.new)}).subscribe();
-      return()=>{dead=true;clearInterval(iv);sb.removeChannel(ch)}}
-  }}}
-}
-function makeSample(){
-  const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(b)});
-  return{async limits(){return{images:true}},
-    async json(prompt,o){
-      const images=await Promise.all(o.images.map(b64));
-      const res=await fetch(SUPABASE_URL+"/functions/v1/analyze",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+SUPABASE_ANON_KEY,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify({prompt,images})});
-      let j={};try{j=await res.json()}catch(e){}
-      if(!res.ok)throw new Error(j.error||"שגיאת שרת");
-      return j}}
-}
-</script>
-<script>
-const $=s=>document.querySelector(s),app=$("#app"),WEEK=7*864e5;
-const EX={pushups:["שכיבות סמיכה","חזרות"],situps:["כפיפות בטן","חזרות"],squats:["סקוואטים","חזרות"],plank:["פלאנק","שניות"],side_plank:["פלאנק צידי","שניות"],running:["ריצה","ק״מ"],swimming:["שחייה","מטרים"],cycling:["אופניים","ק״מ"],other:["אימון אחר","יחידות"]};
+const $=s=>document.querySelector(s),app=$("#app"),H=36e5;
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let db,sample,canImg=false,tt,busy=false,msg="",cur="",tab="games";
+let sbc,busy=false,msg="",cur="",tab="games",tt,cq="",custom=[];
 let games=ls("df_games",[]),inbox=ls("df_inbox",[]),seen=ls("df_seen",0),defName=ls("df_name","");
 const data={},unsubs={};
+const fm={q:"",ex:"",amt:"",file:null,fname:"",note:""},nx={n:"",u:"reps",c:"other"};
+const U={reps:"חזרות",sec:"שניות",min:"דקות",km:"ק״מ",m:"מטרים"};
+const CAT={bw:["💪","משקל גוף"],cardio:["🏃","קרדיו"],gym:["🏋️","חדר כושר"],ball:["⚽","כדורים ומשחקים"],water:["🏊","מים"],mind:["🧘","יוגה ומתיחות"],fight:["🥊","אומנויות לחימה"],other:["✨","אחר"]};
+const RAW=`pushups|שכיבות סמיכה|reps|bw
+diamond_pushups|שכיבות יהלום|reps|bw
+pike_pushups|שכיבות פייק|reps|bw
+situps|כפיפות בטן|reps|bw
+crunches|קראנצ׳ים|reps|bw
+bicycle_crunch|אופניים בבטן|reps|bw
+russian_twist|רוסיאן טוויסט|reps|bw
+leg_raises|הרמות רגליים|reps|bw
+squats|סקוואטים|reps|bw
+jump_squats|סקוואט קפיצה|reps|bw
+lunges|מכרעים|reps|bw
+burpees|ברפיז|reps|bw
+mountain_climbers|מטפסי הרים|reps|bw
+jumping_jacks|קפיצות פתיחה|reps|bw
+high_knees|ברכיים גבוהות|reps|bw
+pullups|מתח|reps|bw
+chinups|מתח אחיזה הפוכה|reps|bw
+dips|מקבילים|reps|bw
+plank|פלאנק|sec|bw
+side_plank|פלאנק צידי|sec|bw
+wall_sit|ישיבת קיר|sec|bw
+hollow_hold|החזקת סירה|sec|bw
+handstand|עמידת ידיים|sec|bw
+glute_bridge|גשר ישבן|reps|bw
+calf_raises|עליות גרביים|reps|bw
+box_jumps|קפיצות על קופסה|reps|bw
+bear_crawl|זחילת דוב|m|bw
+jump_rope|קפיצות בחבל|reps|bw
+running|ריצה|km|cardio
+run_min|ריצה לפי זמן|min|cardio
+sprints|ספרינטים|m|cardio
+trail_run|ריצת שטח|km|cardio
+walking|הליכה|km|cardio
+hiking|טיול רגלי|km|cardio
+cycling|אופניים|km|cardio
+spinning|ספינינג|min|cardio
+treadmill|הליכון|min|cardio
+elliptical|אליפטיקל|min|cardio
+stairmaster|מכונת מדרגות|min|cardio
+rowing_machine|חתירה במכונה|m|cardio
+hiit|אינטרוולים HIIT|min|cardio
+bench_press|לחיצת חזה|reps|gym
+incline_press|לחיצת חזה בשיפוע|reps|gym
+dumbbell_press|לחיצת חזה במשקולות|reps|gym
+chest_fly|פרפר חזה|reps|gym
+cable_fly|פרפר בכבלים|reps|gym
+deadlift|דדליפט|reps|gym
+rdl|דדליפט רומני|reps|gym
+back_squat|סקוואט עם מוט|reps|gym
+front_squat|סקוואט קדמי|reps|gym
+goblet_squat|גובלט סקוואט|reps|gym
+leg_press|לחיצת רגליים|reps|gym
+leg_curl|כפיפת ברכיים במכונה|reps|gym
+leg_ext|פשיטת ברכיים במכונה|reps|gym
+hip_thrust|היפ תראסט|reps|gym
+shoulder_press|לחיצת כתפיים|reps|gym
+lateral_raise|הרמות צד|reps|gym
+rear_delt|פרפר הפוך|reps|gym
+bicep_curl|כפיפת מרפקים|reps|gym
+hammer_curl|האמר קרל|reps|gym
+tricep_ext|פשיטת מרפקים|reps|gym
+lat_pulldown|משיכת פולי עליון|reps|gym
+seated_row|חתירה בישיבה|reps|gym
+bent_row|חתירה בהטיה|reps|gym
+face_pull|פייס פול|reps|gym
+shrugs|משיכות כתפיים|reps|gym
+back_ext|יישור גב|reps|gym
+kb_swing|נדנוד קטלבל|reps|gym
+ab_wheel|גלגל בטן|reps|gym
+hanging_leg_raise|הרמת רגליים בתלייה|reps|gym
+cable_crunch|כפיפות בטן בכבל|reps|gym
+thrusters|טראסטרס|reps|gym
+wall_ball|כדור קיר|reps|gym
+farmers_walk|הליכת איכר|m|gym
+sled_push|דחיפת מזחלת|m|gym
+battle_ropes|חבלי קרב|sec|gym
+football|כדורגל|min|ball
+futsal|פוטסל|min|ball
+basketball|כדורסל|min|ball
+tennis|טניס|min|ball
+padel|פאדל|min|ball
+matkot|מטקות|min|ball
+volleyball|כדורעף|min|ball
+beach_volley|כדורעף חופים|min|ball
+handball|כדוריד|min|ball
+badminton|בדמינטון|min|ball
+table_tennis|טניס שולחן|min|ball
+squash|סקווש|min|ball
+swimming|שחייה|m|water
+swim_min|שחייה לפי זמן|min|water
+sup|סאפ|min|water
+kayak|קיאק|km|water
+surf|גלישה|min|water
+water_polo|כדורמים|min|water
+aqua|אירובי מים|min|water
+yoga|יוגה|min|mind
+pilates|פילאטיס|min|mind
+stretching|מתיחות|min|mind
+foam_roll|פומרולר|min|mind
+mobility|מוביליטי|min|mind
+tai_chi|טאי צ׳י|min|mind
+boxing|אגרוף|min|fight
+shadow_box|אגרוף צל|min|fight
+heavy_bag|מכות בשק|reps|fight
+kickboxing|קיקבוקסינג|min|fight
+muay_thai|מואי תאי|min|fight
+krav_maga|קרב מגע|min|fight
+bjj|ג׳יו ג׳יטסו|min|fight
+judo|ג׳ודו|min|fight
+wrestling|היאבקות|min|fight
+dance|ריקוד|min|other
+zumba|זומבה|min|other
+crossfit|קרוספיט|min|other
+calisthenics|קליסטניקס|min|other
+trx|TRX|min|other
+climbing|טיפוס קירות|min|other
+skating|החלקה|min|other
+rollerblade|רולרבליידס|km|other
+scooter|קורקינט|km|other
+skiing|סקי|min|other`;
+const BUILT=RAW.trim().split("\n").map(l=>{const[a,b,c,d]=l.split("|");return{id:a,name:b,u:c,cat:d}});
+const ALL=()=>BUILT.concat(custom),exById=id=>ALL().find(x=>x.id===id);
+const DCFG=()=>({durH:168,turnH:168,cd:"button",cats:Object.keys(CAT),caps:{reps:0,sec:0,min:0,km:0,m:0},proof:false,norepeat:false,order:"round",appeal:"all"});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nm=c=>(games.find(x=>x.c===c)||{}).n||"";
-const G=()=>data[cur],ME=()=>nm(cur);
-const alive=d=>d.players.filter(p=>!p.out).map(p=>p.n);
-const clone=o=>JSON.parse(JSON.stringify(o));
+const G=()=>data[cur],ME=()=>nm(cur),alive=d=>d.players.filter(p=>!p.out).map(p=>p.n),clone=o=>JSON.parse(JSON.stringify(o));
+const fmtH=h=>h%24===0?h/24+" ימים":h+" שעות";
 function fmt(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,"0");return(d?d+" ימים ":"")+p(h)+":"+p(m)+":"+p(x)}
 const cd=t=>`<span class="cd" data-t="${t}">${fmt(t-Date.now())}</span>`;
 setInterval(()=>document.querySelectorAll(".cd").forEach(e=>e.textContent=fmt(+e.dataset.t-Date.now())),1000);
-function ping(t){const el=$("#toast");el.textContent="🔔 "+t;el.style.display="block";clearTimeout(tt);tt=setTimeout(()=>el.style.display="none",6000);
-  try{if(window.Notification&&Notification.permission==="granted")new Notification("דרפיט",{body:t})}catch(e){}}
+function ping(t){const el=$("#toast");el.textContent="🔔 "+t;el.style.display="block";clearTimeout(tt);tt=setTimeout(()=>el.style.display="none",6000)}
 const L=(d,x)=>{d.log.push({t:Date.now(),x});if(d.log.length>500)d.log.shift()};
+const err=m=>{msg=m;render()};
 
-(async()=>{
-  if(!window.supabase||SUPABASE_URL.includes("PASTE")){app.innerHTML='<div class="card">צריך להדביק SUPABASE_URL ו־SUPABASE_ANON_KEY בראש הקובץ (ראו README).</div>';return}
-  db=makeDb();sample=makeSample();canImg=true;
+// ---------- DB ----------
+const db={doc(p){const c=p.split("/")[1];return{
+  async get(){const{data,error}=await sbc.from("games").select("doc").eq("code",c).maybeSingle();if(error)throw error;return{exists:!!data,data:()=>data&&data.doc}},
+  async set(o){const{error}=await sbc.from("games").upsert({code:c,doc:o,updated_at:new Date().toISOString()});if(error)throw error},
+  onSnapshot(cb){let last="",dead=false;
+    const push=row=>{const k=JSON.stringify(row.doc);if(k!==last){last=k;cb({exists:true,data:()=>row.doc})}};
+    const poll=async()=>{if(dead)return;try{const{data}=await sbc.from("games").select("doc").eq("code",c).maybeSingle();if(data)push(data)}catch(e){}};
+    poll();const iv=setInterval(poll,15000);
+    const ch=sbc.channel("g-"+c).on("postgres_changes",{event:"*",schema:"public",table:"games",filter:"code=eq."+c},p=>{if(p.new&&p.new.doc)push(p.new)}).subscribe();
+    return()=>{dead=true;clearInterval(iv);sbc.removeChannel(ch)}}}}};
+async function loadCustom(){try{const{data}=await sbc.from("exercises").select("*").order("created_at");if(data){custom=data.map(r=>({id:r.id,name:r.name,u:r.unit,cat:r.cat,by:r.added_by}));if(tab==="ex"||tab==="game")render()}}catch(e){}}
+async function upload(code,f){
+  const ext=((f.name.split(".").pop()||"bin").replace(/[^a-z0-9]/gi,"").slice(0,5)||"bin").toLowerCase();
+  const path=code+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+  const{error}=await sbc.storage.from("proofs").upload(path,f,{contentType:f.type||"application/octet-stream"});
+  if(error)throw new Error("העלאת הקובץ נכשלה: "+error.message);
+  return{url:sbc.storage.from("proofs").getPublicUrl(path).data.publicUrl,t:f.type||""};
+}
+
+(function boot(){
+  if(!window.supabase||SUPABASE_URL.includes("PASTE")){app.innerHTML='<div class="card">צריך להגדיר SUPABASE_URL ו־SUPABASE_ANON_KEY בראש הקובץ.</div>';return}
+  sbc=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  loadCustom();setInterval(loadCustom,60000);
   games.slice().forEach(x=>sub(x.c));
   if(games.length===1){cur=games[0].c;tab="game"}
   render();
 })();
 
-function norm(d){d.stats=d.stats||{};d.appeal=d.appeal||null;d.log=(d.log||[]).map(e=>typeof e==="string"?{t:0,x:e}:e);d.players.forEach(p=>p.out=!!p.out);return d}
+function norm(d){d.stats=d.stats||{};d.appeal=d.appeal||null;d.title=d.title||"";
+  d.log=(d.log||[]).map(e=>typeof e==="string"?{t:0,x:e}:e);d.players.forEach(p=>p.out=!!p.out);
+  const b=DCFG(),c=d.cfg||{};d.cfg={...b,...c,caps:{...b.caps,...(c.caps||{})}};
+  if(d.ch){d.ch.subs=d.ch.subs||{};d.ch.done=d.ch.done||[]}return d}
 function sub(c){
   if(unsubs[c])return;
   unsubs[c]=db.doc("games/"+c).onSnapshot(s=>{
@@ -124,22 +246,33 @@ function ingest(c,d){
   if(inbox.length>1000)inbox=inbox.slice(-1000);lset("df_inbox",inbox);lset(k,mx);
   ping("["+c+"] "+nw[nw.length-1].x);
 }
-function markDone(d,n){if(!d.ch.done.includes(n)){d.ch.done.push(n);d.stats[n]=(d.stats[n]||0)+1}}
+function addSub(d,n,amt,proof){const c=d.ch;if(!c.done.includes(n)){c.done.push(n);d.stats[n]=(d.stats[n]||0)+1}
+  c.subs[n]={amt,url:proof?proof.url:"",t:proof?proof.t:"",at:Date.now()}}
 function settle(d){
   if(d.phase!=="play")return d;
-  let ch=false;const al=()=>alive(d),now=Date.now();
+  let ch=false;const al=()=>alive(d),now=Date.now(),cf=d.cfg;
   const out=(n,why)=>{const p=d.players.find(x=>x.n===n);if(p&&!p.out){p.out=true;L(d,"❌ "+n+" הודח – "+why);ch=true}};
   const next=()=>{const a=al();ch=true;
     if(a.length<=1){d.phase="over";d.winner=a[0]||"";d.appeal=null;L(d,"🏆 "+d.winner+" ניצח במשחק!");return}
-    const all=d.players.map(p=>p.n);let i=all.indexOf(d.turn),k=0;do{i=(i+1)%all.length;k++}while(!a.includes(all[i])&&k<99);
-    d.turn=all[i];d.ch=null;d.turnDeadline=now+WEEK;L(d,"🎯 התור עבר ל־"+d.turn)};
-  if(d.appeal){const by=d.appeal.by,v=d.appeal.votes||{},a=al(),p=d.players.find(x=>x.n===by);
-    if(a.some(n=>v[n]===false)){L(d,"⚖️ הערעור של "+by+" נדחה");p.noAppeal=true;d.appeal=null;ch=true}
-    else if(a.length&&a.every(n=>v[n]===true)){p.out=false;L(d,"⚖️ הערעור של "+by+" התקבל – חוזר למשחק!");d.appeal=null;ch=true}}
-  if(!d.ch&&now>d.turnDeadline){out(d.turn,"לא העלה אתגר בזמן");next()}
-  else if(d.ch){const a=al();
-    if(a.every(n=>d.ch.done.includes(n))){L(d,"✅ כולם סיימו את "+d.ch.label);next()}
-    else if(now>d.ch.deadline){a.forEach(n=>{if(!d.ch.done.includes(n))out(n,"לא ביצע את "+d.ch.label)});next()}}
+    let t;
+    if(cf.order==="random"){const o=a.filter(n=>n!==d.turn);t=o[Math.floor(Math.random()*o.length)]||a[0]}
+    else{const all=d.players.map(p=>p.n);let i=all.indexOf(d.turn),k=0;do{i=(i+1)%all.length;k++}while(!a.includes(all[i])&&k<99);t=all[i]}
+    d.turn=t;d.ch=null;d.turnDeadline=now+cf.turnH*H;L(d,"🎯 התור עבר ל־"+t)};
+  if(al().length<=1){next();d._w=1;return d}
+  if(d.appeal&&cf.appeal!=="off"){const by=d.appeal.by,v=d.appeal.votes||{},a=al(),p=d.players.find(x=>x.n===by);
+    const y=a.filter(n=>v[n]===true).length,no=a.filter(n=>v[n]===false).length;
+    const rej=cf.appeal==="all"?no>0:no>0&&no>=a.length/2,acc=cf.appeal==="all"?(a.length>0&&y===a.length):y>a.length/2;
+    if(rej){L(d,"⚖️ הערעור של "+by+" נדחה");p.noAppeal=true;d.appeal=null;ch=true}
+    else if(acc){p.out=false;L(d,"⚖️ הערעור של "+by+" התקבל – חוזר למשחק!");d.appeal=null;ch=true}}
+  if(d.skip){d.skip=false;if(!d.ch){L(d,"⏭ המנהל דילג על התור של "+d.turn);next()}ch=true}
+  const tp=d.players.find(p=>p.n===d.turn);
+  if(d.phase==="play"&&!d.ch&&tp&&tp.out)next();
+  if(d.phase==="play"){
+    if(!d.ch){if(now>d.turnDeadline){out(d.turn,"לא העלה אתגר בזמן");next()}}
+    else{const c=d.ch,a=al();
+      if(!c.dl&&now>c.created+24*H){c.dl=now+cf.durH*H;L(d,"⏱ הספירה לאחור התחילה אוטומטית");ch=true}
+      if(a.every(n=>c.done.includes(n))){L(d,"✅ כולם סיימו את "+c.label);next()}
+      else if(c.dl&&now>c.dl){a.forEach(n=>{if(!c.done.includes(n))out(n,"לא ביצע את "+c.label)});next()}}}
   if(ch)d._w=1;return d;
 }
 async function save(c,d){const o={...d};delete o._w;try{await db.doc("games/"+c).set(o)}catch(e){msg="שמירה נכשלה"}}
@@ -150,7 +283,7 @@ async function join(c,n){
   msg="";defName=n;lset("df_name",n);
   try{
     const ref=db.doc("games/"+c),s=await ref.get();
-    if(!s.exists){const d={code:c,host:n,phase:"lobby",players:[{n,out:false}],turn:"",ch:null,turnDeadline:0,log:[],stats:{},appeal:null};L(d,"🆕 "+n+" פתח את המשחק");await ref.set(d)}
+    if(!s.exists){const d={code:c,host:n,title:"",phase:"lobby",players:[{n,out:false}],turn:"",ch:null,turnDeadline:0,log:[],stats:{},appeal:null,cfg:DCFG()};L(d,"🆕 "+n+" פתח את המשחק");await ref.set(d)}
     else{const d=norm(s.data());
       if(d.phase==="over"){msg="המשחק הזה כבר הסתיים";return render()}
       if(!d.players.some(p=>p.n===n)){if(d.phase!=="lobby"){msg="המשחק כבר התחיל";return render()}d.players.push({n,out:false});L(d,"👋 "+n+" הצטרף");await ref.set(d)}}
@@ -159,134 +292,190 @@ async function join(c,n){
   sub(c);cur=c;tab="game";render();
 }
 
-const fm={ex:"pushups",amt:"",file:null,fname:""};
-const USE_AI=true; // false = להסתיר לגמרי את כפתור הספירה האוטומטית
-function frm(creating){
-  const g=G(),c=g.ch,k=creating?fm.ex:c.ex;
-  return `<div style="margin-top:10px">
-  ${creating?`<select id="fex">${Object.keys(EX).map(x=>`<option value="${x}" ${x===fm.ex?"selected":""}>${EX[x][0]}</option>`).join("")}</select>`:`<p class="msg">נדרש לפחות ${c.amt} ${esc(c.unit)}</p>`}
-  <input id="famt" type="number" inputmode="decimal" min="0" step="any" placeholder="כמה עשית? (${EX[k][1]})" value="${esc(fm.amt)}">
-  <label class="btn sec">📎 ${fm.fname?esc(fm.fname):"צרפו סרטון או צילום מסך (לא חובה)"}<input type="file" id="ffile" accept="video/*,image/*"></label>
-  ${USE_AI&&fm.file?`<button class="sec" data-a="ai">🧠 הפעל ספירה אוטומטית</button>`:""}
-  <button data-a="submit">${creating?"💥 חייב את כולם":"✅ אישור ביצוע"}</button>
-  <p class="msg">הקובץ לא נשמר. הוא משמש רק אם תלחצו על ספירה אוטומטית.</p></div>`}
-const up=(t,id)=>frm(id==="up1");
+// ---------- views ----------
 function gamesHtml(){
   let h=`<div class="card"><b>🎮 המשחקים שלי</b>`;
   h+=games.length?games.map(x=>{const d=data[x.c];const st=!d?"טוען…":d.phase==="lobby"?"לובי · "+d.players.length+" שחקנים":(d.turn===x.n?"🎯 התור שלך":"תור: "+esc(d.turn));
-    return `<div class="pl row" data-a="open" data-c="${esc(x.c)}" style="cursor:pointer"><span><b>${esc(x.c)}</b> · ${esc(x.n)}</span><span class="pill ${d&&d.turn===x.n&&d.phase==="play"?"ok":""}">${st}</span></div>`}).join(""):'<p class="msg">עוד אין משחקים. פתחו אחד למטה.</p>';
-  h+=`</div><div class="card"><b>➕ משחק חדש / הצטרפות</b><div style="height:8px"></div><input id="n" placeholder="השם שלך" value="${esc(defName)}"><input id="c" placeholder="קוד משחק (למשל GYM1)"><button data-a="join">כניסה / יצירת משחק</button><p class="msg">לכל קבוצת חברים קוד אחר – אפשר כמה משחקים במקביל.</p>${msg?`<p class="err">${esc(msg)}</p>`:""}</div><button class="sec" data-a="bell">🔔 הפעלת התראות מערכת</button>`;
-  return h;
+    return `<div class="pl row" data-a="open" data-c="${esc(x.c)}" style="cursor:pointer"><span><b>${esc(d&&d.title?d.title:x.c)}</b> · ${esc(x.n)}</span><span class="pill ${d&&d.turn===x.n&&d.phase==="play"?"ok":""}">${st}</span></div>`}).join(""):'<p class="msg">עוד אין משחקים. פתחו אחד למטה.</p>';
+  return h+`</div><div class="card"><b>➕ משחק חדש / הצטרפות</b><div style="height:8px"></div><input id="n" placeholder="השם שלך" value="${esc(defName)}"><input id="c" placeholder="קוד משחק (למשל GYM1)"><button data-a="join">כניסה / יצירת משחק</button><p class="msg">מי שפותח משחק הוא המנהל ויכול לשנות הגדרות. קוד שונה = משחק נפרד.</p></div>`;
 }
+function resHtml(g){
+  const q=fm.q.trim().toLowerCase(),list=ALL().filter(x=>g.cfg.cats.includes(x.cat)&&(!q||x.name.toLowerCase().includes(q))).slice(0,40);
+  return `<div class="chips">${list.map(x=>`<button class="chip ${x.id===fm.ex?"on":""}" data-a="pick" data-id="${esc(x.id)}">${CAT[x.cat][0]} ${esc(x.name)}</button>`).join("")||'<span class="msg">לא נמצא אימון.</span>'}</div><button class="sec" data-a="addex">➕ לא מצאת? הוסף אימון חדש לכולם</button>`;
+}
+function frm(creating,g){
+  const c=g.ch,x=creating?exById(fm.ex):null,u=creating?(x?x.u:null):c.u;
+  return `<div style="margin-top:10px">
+  ${creating?`<input id="fq" type="search" placeholder="🔍 חפשו אימון…" value="${esc(fm.q)}"><div id="fres">${resHtml(g)}</div>${x?`<p class="msg">נבחר: <b>${esc(x.name)}</b> · ${U[x.u]}</p>`:""}`:`<p class="msg">נדרש לפחות ${c.amt} ${U[c.u]}</p>`}
+  <input id="famt" type="number" inputmode="decimal" min="0" step="any" placeholder="כמה עשית?${u?" ("+U[u]+")":""}" value="${esc(fm.amt)}">
+  ${creating?`<input id="fnote" type="text" maxlength="80" placeholder="הערה (לא חובה)" value="${esc(fm.note)}">`:""}
+  <label class="btn sec">📎 ${fm.fname?esc(fm.fname):"הוסיפו הוכחה: סרטון, תמונה או קובץ"+(g.cfg.proof?" (חובה)":"")}<input type="file" id="ffile" accept="video/*,image/*,application/pdf"></label>
+  <button data-a="submit" ${busy?"disabled":""}>${creating?"💥 חייב את כולם":"✅ אישור ביצוע"}</button></div>`;
+}
+const proofLink=s=>!s||!s.url?"":(s.t||"").startsWith("image/")?`<a href="${esc(s.url)}" target="_blank" rel="noopener"><img class="th" src="${esc(s.url)}" alt="הוכחה"></a>`:`<a href="${esc(s.url)}" target="_blank" rel="noopener">🎬 הוכחה</a>`;
 function gameHtml(d,me){
-  const al=alive(d),iAm=al.includes(me);
-  let h=`<div class="row" style="margin-bottom:10px"><span class="pill">משחק ${esc(d.code)}</span><span class="pill">${esc(me)}</span></div>`;
+  const al=alive(d),iAm=al.includes(me),cf=d.cfg;
+  let h=`<div class="row" style="margin-bottom:10px"><span class="pill">${esc(d.title||"משחק "+d.code)}</span><span class="pill">${esc(me)}${d.host===me?" · מנהל":""}</span></div>`;
   if(d.phase==="lobby"){
-    h+=`<div class="card"><b>שחקנים (${d.players.length})</b>${d.players.map(p=>`<div class="pl">${esc(p.n)}</div>`).join("")}</div>`;
-    h+=d.host===me?`<button data-a="start" ${d.players.length<2?"disabled":""}>🔥 התחילו משחק</button><p class="msg">צריך לפחות 2 שחקנים. קוד לשיתוף: ${esc(d.code)}</p>`:'<p class="msg">מחכים שהמארח יתחיל…</p>';
+    h+=`<div class="card"><b>שחקנים (${d.players.length})</b>${d.players.map(p=>`<div class="pl">${esc(p.n)}${p.n===d.host?" 👑":""}</div>`).join("")}<button class="sec" data-a="copy">📋 העתקת קוד המשחק: ${esc(d.code)}</button></div>`;
+    h+=d.host===me?`<button data-a="start" ${d.players.length<2?"disabled":""}>🔥 התחילו משחק</button><p class="msg">צריך לפחות 2 שחקנים. אפשר לשנות חוקים בלשונית ⚙️.</p>`:'<p class="msg">מחכים שהמנהל יתחיל…</p>';
     return h;
   }
   h+=`<div class="turn">🎯 תור: ${esc(d.turn)}${d.turn===me?" (זה אתה!)":""}</div>`;
-  if(!iAm)h+='<div class="card"><span class="pill bad">הודחת</span> אפשר לערער בלשונית ⚖️ או לעקוב.</div>';
+  if(!iAm)h+='<div class="card"><span class="pill bad">הודחת</span> אפשר לערער בהמשך העמוד, או לעקוב.</div>';
   if(!d.ch){
-    h+=`<div class="card"><b>ממתינים לאתגר מ־${esc(d.turn)}</b><p class="msg">נשאר: ${cd(d.turnDeadline)} · אחרת יוצא מהמשחק</p>${d.turn===me?up("העלאת אתגר – סרטון או צילום מסך מהשעון","up1"):`<p class="msg">לא התור שלך.</p>`}</div>`;
+    h+=`<div class="card"><b>ממתינים לאתגר מ־${esc(d.turn)}</b><p class="msg">נשאר: ${cd(d.turnDeadline)} · אחרת יוצא מהמשחק</p>${d.turn===me?frm(true,d):'<p class="msg">לא התור שלך.</p>'}</div>`;
   }else{
     const c=d.ch,done=c.done.includes(me),dn=al.filter(n=>c.done.includes(n)),nd=al.filter(n=>!c.done.includes(n));
-    h+=`<div class="card"><span class="pill">האתגר של ${esc(c.by)}</span><div class="big" style="margin:8px 0">${c.amt} ${esc(c.unit)}</div><div style="font-size:22px;font-weight:800">${esc(c.label)}</div>
-    <div class="bar"><i style="width:${Math.round(dn.length/al.length*100)}%"></i></div><p class="msg">⏱ נשאר ${cd(c.deadline)}</p>
-    <div class="two"><div><b>✅ ביצעו (${dn.length})</b>${dn.map(n=>`<div>${esc(n)}</div>`).join("")||"<div class='msg'>עדיין אף אחד</div>"}</div><div><b>⏳ עוד לא (${nd.length})</b>${nd.map(n=>`<div>${esc(n)}</div>`).join("")||"<div class='msg'>אף אחד</div>"}</div></div>
-    ${iAm&&!done?up("העלאת הוכחה שביצעת","up2"):iAm?'<p><span class="pill ok">ביצעת ✓</span></p>':""}</div>`;
+    h+=`<div class="card"><span class="pill">האתגר של ${esc(c.by)}</span><div class="big" style="margin:8px 0">${c.amt} ${U[c.u]||""}</div><div style="font-size:22px;font-weight:800">${esc(c.label)}</div>${c.note?`<p class="msg">📝 ${esc(c.note)}</p>`:""}
+    <div class="bar"><i style="width:${Math.round(dn.length/al.length*100)}%"></i></div>
+    ${c.dl?`<p class="msg">⏱ נשאר ${cd(c.dl)}</p>`:(c.by===me?`<button data-a="startcd">▶️ הפעל ספירה לאחור (${fmtH(cf.durH)})</button><p class="msg">אם לא תפעיל, היא תתחיל לבד בעוד יום.</p>`:`<p class="msg">⏱ הספירה לאחור טרם התחילה – ממתינים ש־${esc(c.by)} יפעיל.</p>`)}
+    <div style="margin-top:10px"><b>✅ ביצעו (${dn.length})</b>${dn.map(n=>{const s=c.subs[n]||{};return `<div class="pl row"><span>${esc(n)}</span><span>${s.amt!=null?s.amt+" "+U[c.u]:""} ${proofLink(s)}</span></div>`}).join("")||'<p class="msg">עדיין אף אחד</p>'}</div>
+    <div style="margin-top:10px"><b>⏳ עוד לא (${nd.length})</b><div class="chips">${nd.map(n=>`<span class="pill">${esc(n)}</span>`).join("")||'<span class="msg">אף אחד</span>'}</div></div>
+    ${iAm&&!done?frm(false,d):iAm?'<p><span class="pill ok">ביצעת ✓</span></p>':""}</div>`;
+  }
+  const ap=d.appeal,mp=d.players.find(p=>p.n===me)||{};
+  if(cf.appeal!=="off"){
+    if(ap){const vs=al.filter(n=>n!==ap.by);
+      h+=`<div class="card"><b>⚖️ ערעור של ${esc(ap.by)}</b><p class="msg">${cf.appeal==="all"?"כולם צריכים להסכים":"רוב מצביעים בעד"} כדי שיחזור.</p>${vs.map(n=>`<div class="pl row"><span>${esc(n)}</span><span class="pill ${ap.votes[n]===true?"ok":ap.votes[n]===false?"bad":""}">${ap.votes[n]===true?"בעד":ap.votes[n]===false?"נגד":"ממתין"}</span></div>`).join("")}
+      ${iAm&&me!==ap.by&&ap.votes[me]===undefined?`<div class="row"><button data-a="vote" data-v="1">👍 להחזיר</button><button class="no" data-a="vote" data-v="0">👎 לא</button></div>`:""}</div>`}
+    else if(!iAm)h+=mp.noAppeal?'<p class="msg">הערעור שלך כבר נדחה.</p>':`<button class="sec" data-a="appeal">⚖️ בקשת ערעור על ההדחה</button>`;
   }
   return h;
 }
 function boardHtml(d){
   const lb=[...d.players].sort((a,b)=>(a.out-b.out)||((d.stats[b.n]||0)-(d.stats[a.n]||0)));
-  return `<div class="card"><b>🏅 לוח מובילים · ${esc(d.code)}</b>${lb.map((p,i)=>`<div class="pl row ${p.out?"out":""}"><span>${["🥇","🥈","🥉"][i]||i+1+"."} ${esc(p.n)}${p.n===d.turn&&d.phase==="play"?" 🎯":""}</span><span>💪 ${d.stats[p.n]||0} ${p.out?'<span class="pill bad">הודח</span>':'<span class="pill ok">במשחק</span>'}</span></div>`).join("")}</div>`;
+  return `<div class="card"><b>🏅 לוח מובילים</b>${lb.map((p,i)=>`<div class="pl row ${p.out?"out":""}"><span>${["🥇","🥈","🥉"][i]||i+1+"."} ${esc(p.n)}${p.n===d.turn&&d.phase==="play"?" 🎯":""}${p.n===d.host?" 👑":""}</span><span>💪 ${d.stats[p.n]||0} ${p.out?'<span class="pill bad">הודח</span>':'<span class="pill ok">במשחק</span>'}</span></div>`).join("")}</div>`;
 }
-function appealHtml(d,me){
-  if(d.phase!=="play")return '<div class="card"><p class="msg">אין ערעורים כרגע.</p></div>';
-  const al=alive(d),iAm=al.includes(me),mp=d.players.find(p=>p.n===me)||{},ap=d.appeal;
-  if(ap){const vs=al.filter(n=>n!==ap.by);
-    return `<div class="card"><b>⚖️ ערעור של ${esc(ap.by)}</b><p class="msg">כולם צריכים להסכים כדי שיחזור. מצביעים נגד = נדחה.</p>${vs.map(n=>`<div class="pl row"><span>${esc(n)}</span><span class="pill ${ap.votes[n]===true?"ok":ap.votes[n]===false?"bad":""}">${ap.votes[n]===true?"בעד":ap.votes[n]===false?"נגד":"ממתין"}</span></div>`).join("")}
-    ${iAm&&me!==ap.by&&ap.votes[me]===undefined?`<div class="row"><button data-a="vote" data-v="1">👍 להחזיר</button><button class="no" data-a="vote" data-v="0">👎 לא</button></div>`:""}</div>`}
-  if(!iAm)return mp.noAppeal?'<div class="card"><p class="msg">הערעור שלך כבר נדחה.</p></div>':`<div class="card"><b>הודחת</b><p class="msg">אפשר לבקש מהשחקנים שנשארו להחזיר אותך.</p><button data-a="appeal">⚖️ בקשת ערעור על ההדחה</button></div>`;
-  return '<div class="card"><p class="msg">אתה במשחק – אין מה לערער 💪</p></div>';
+function listHtml(){
+  const q=cq.trim().toLowerCase();
+  return Object.keys(CAT).map(k=>{const l=ALL().filter(x=>x.cat===k&&(!q||x.name.toLowerCase().includes(q)));
+    return l.length?`<div class="pl"><b>${CAT[k][0]} ${CAT[k][1]}</b><div class="chips">${l.map(x=>`<span class="pill">${esc(x.name)} · ${U[x.u]}${x.by?" ✨":""}</span>`).join("")}</div></div>`:""}).join("")||'<p class="msg">לא נמצא – אפשר להוסיף למטה.</p>';
+}
+function exHtml(){
+  return `<div class="card"><b>📚 קטלוג אימונים</b><p class="msg">משותף לכל השחקנים, בכל המשחקים. ${ALL().length} אימונים. ✨ = נוסף על ידי שחקן.</p><input id="cq" type="search" placeholder="🔍 חיפוש…" value="${esc(cq)}"><div id="clist">${listHtml()}</div></div>
+  <div class="card"><b>➕ הוספת אימון חדש</b><p class="msg">האימון יופיע לכל השחקנים בכל העולם.</p><input id="nxn" type="text" maxlength="40" placeholder="שם האימון" value="${esc(nx.n)}">
+  <select id="nxu">${Object.keys(U).map(k=>`<option value="${k}" ${nx.u===k?"selected":""}>נמדד ב${U[k]}</option>`).join("")}</select>
+  <select id="nxc">${Object.keys(CAT).map(k=>`<option value="${k}" ${nx.c===k?"selected":""}>${CAT[k][0]} ${CAT[k][1]}</option>`).join("")}</select>
+  <button data-a="newex">הוספה לקטלוג</button></div>`;
+}
+function cfgHtml(d,me){
+  const cf=d.cfg,h=d.host===me,x=h?"":"disabled";
+  const r=(l,c)=>`<div class="pl"><div class="msg" style="margin:0 0 6px">${l}</div>${c}</div>`;
+  const sel=(k,l,o)=>r(l,`<select data-cfg="${k}" data-l="${l}" ${x}>${o.map(([v,t])=>`<option value="${v}" ${cf[k]===v?"selected":""}>${t}</option>`).join("")}</select>`);
+  const chk=(k,l)=>r("",`<label class="row"><span>${l}</span><input type="checkbox" data-cfg="${k}" data-l="${l}" ${cf[k]?"checked":""} ${x} style="width:auto;margin:0"></label>`);
+  const dur=(k,l)=>r(l+" (כרגע "+fmtH(cf[k])+")",`<input type="number" min="1" data-cfg="${k}" data-l="${l}" value="${cf[k]}" ${x}>${h?`<div class="chips">${[[24,"יום"],[72,"3 ימים"],[168,"שבוע"],[336,"שבועיים"]].map(([v,t])=>`<button class="chip" data-a="dur" data-k="${k}" data-v="${v}">${t}</button>`).join("")}</div>`:""}`);
+  let o=`<div class="card"><b>⚙️ הגדרות המשחק</b><p class="msg">${h?"אתה המנהל – אפשר לשנות בכל רגע, והשינוי חל על אתגרים חדשים.":"רק המנהל ("+esc(d.host)+") יכול לשנות."}</p>`;
+  o+=r("שם המשחק",`<input type="text" maxlength="40" data-cfg="title" data-l="שם המשחק" value="${esc(d.title)}" ${x}>`);
+  o+=dur("durH","שעות להשלמת אתגר")+dur("turnH","שעות להעלות אתגר בתור שלך");
+  o+=sel("cd","התחלת הספירה לאחור",[["button","המחייב מפעיל בכפתור"],["now","מיד עם החיוב"]]);
+  o+=sel("order","סדר תורות",[["round","לפי הסדר"],["random","אקראי"]]);
+  o+=sel("appeal","ערעורים",[["all","כולם צריכים להסכים"],["majority","רוב מצביעים בעד"],["off","בלי ערעורים"]]);
+  o+=chk("proof","חובה להעלות הוכחה")+chk("norepeat","אסור לחזור על אותו אימון ברצף");
+  o+=r("קטגוריות מותרות",`<div class="chips">${Object.keys(CAT).map(k=>`<label class="chip ${cf.cats.includes(k)?"on":""}">${CAT[k][0]} ${CAT[k][1]}<input type="checkbox" data-cat="${k}" ${cf.cats.includes(k)?"checked":""} ${x}></label>`).join("")}</div>`);
+  o+=r("תקרת כמות לחיוב (0 = ללא הגבלה)",Object.keys(U).map(u=>`<div class="row" style="margin-bottom:6px"><span>${U[u]}</span><input type="number" min="0" data-cap="${u}" data-l="תקרה ל${U[u]}" value="${cf.caps[u]}" style="width:110px;margin:0" ${x}></div>`).join(""));
+  o+="</div>";
+  if(h&&d.phase==="play"){
+    o+=`<div class="card"><b>🛠 כלי מנהל</b>${d.players.map(p=>`<div class="pl row ${p.out?"out":""}"><span>${esc(p.n)}</span>${p.n===me?"":p.out?`<button class="chip" data-a="unkick" data-n="${esc(p.n)}">↩️ החזר</button>`:`<button class="chip" data-a="kick" data-n="${esc(p.n)}">🚫 הדח</button>`}</div>`).join("")}
+    ${d.ch&&d.ch.dl?'<button class="sec" data-a="extend">⏩ הארך את האתגר ב־24 שעות</button>':""}${!d.ch?'<button class="sec" data-a="skipturn">⏭ דלג על התור</button>':""}<button class="no" data-a="endgame">🛑 סיום המשחק</button></div>`;
+  }
+  return o;
 }
 function inboxHtml(){
   const arr=[...inbox].sort((a,b)=>a.t-b.t);
   return `<div class="card"><b>🔔 הודעות (${arr.length})</b><p class="msg">כל האירועים מכל המשחקים נשמרים כאן. הישן למעלה, החדש למטה.</p>${arr.map(i=>`<div class="log"><small>${esc(i.c)} · ${new Date(i.t).toLocaleString("he-IL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</small>${esc(i.x)}</div>`).join("")||'<p class="msg">עוד אין הודעות.</p>'}</div>`;
 }
 function render(){
-  if(document.activeElement&&document.activeElement.id==="famt")return;
+  const a=document.activeElement;
+  if(a&&a.matches&&a.matches("#app input[type=search],#app input[type=text],#app input[type=number]"))return;
   const d=G(),me=ME();
   if(tab==="inbox"){seen=inbox.length;lset("df_seen",seen)}
-  let h="";
-  if(["game","board","appeal"].includes(tab)&&!d){tab="games"}
-  if(tab==="games")h=gamesHtml();
-  else if(tab==="game")h=gameHtml(d,me);
-  else if(tab==="board")h=boardHtml(d);
-  else if(tab==="appeal")h=appealHtml(d,me);
-  else h=inboxHtml();
-  if(msg&&tab!=="games")h=`<p class="${busy||msg.startsWith("🧠")?"msg":"err"}">${esc(msg)}</p>`+h;
+  if(["game","board","cfg"].includes(tab)&&!d)tab="games";
+  let h=tab==="games"?gamesHtml():tab==="game"?gameHtml(d,me):tab==="board"?boardHtml(d):tab==="ex"?exHtml():tab==="cfg"?cfgHtml(d,me):inboxHtml();
+  if(msg&&tab!=="games")h=`<p class="${busy||msg[0]==="✅"?"msg":"err"}">${esc(msg)}</p>`+h;
+  if(msg&&tab==="games")h+=`<p class="err">${esc(msg)}</p>`;
   app.innerHTML=h;
-  const T=[["games","🎮","משחקים"],["game","🏋️","משחק"],["board","🏅","דירוג"],["appeal","⚖️","ערעור"],["inbox","🔔","הודעות"]];
+  const T=[["games","🎮","משחקים"],["game","🏋️","משחק"],["board","🏅","דירוג"],["ex","📚","אימונים"],["inbox","🔔","הודעות"],["cfg","⚙️","הגדרות"]];
   const unseen=Math.max(0,inbox.length-seen);
-  $("#nav .in").innerHTML=T.map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?"on":""}"><span>${t[1]}</span>${t[2]}${t[0]==="inbox"&&unseen?"<i></i>":""}${t[0]==="appeal"&&d&&d.appeal?"<i></i>":""}</button>`).join("");
+  $("#nav .in").innerHTML=T.map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?"on":""}"><span>${t[1]}</span>${t[2]}${t[0]==="inbox"&&unseen?"<i></i>":""}${t[0]==="game"&&d&&d.appeal?"<i></i>":""}</button>`).join("");
   if(tab==="inbox")window.scrollTo(0,document.body.scrollHeight);
 }
-document.addEventListener("click",e=>{
+
+// ---------- events ----------
+document.addEventListener("click",async e=>{
   const tb=e.target.closest("[data-tab]");
-  if(tb){tab=tb.dataset.tab;if(["game","board","appeal"].includes(tab)&&!cur&&games.length)cur=games[0].c;render();if(tab!=="inbox")window.scrollTo(0,0);return}
+  if(tb){tab=tb.dataset.tab;msg="";if(["game","board","cfg"].includes(tab)&&!cur&&games.length)cur=games[0].c;render();if(tab!=="inbox")window.scrollTo(0,0);return}
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,d=G(),me=ME();
-  if(a==="open"){cur=b.dataset.c;tab="game";render();window.scrollTo(0,0)}
+  if(a==="open"){cur=b.dataset.c;tab="game";msg="";render();window.scrollTo(0,0)}
   else if(a==="join"){const n=$("#n").value.trim(),c=$("#c").value.trim().toUpperCase().replace(/\s/g,"");if(n&&c)join(c,n)}
-  else if(a==="bell"){(async()=>{try{const r=await Notification.requestPermission();ping(r==="granted"?"התראות הופעלו":"ההתראות נחסמו – עדיין תראו הודעות בתוך האפליקציה")}catch(x){ping("הדפדפן לא תומך בהתראות – תראו הודעות בתוך האפליקציה")}})()}
-  else if(a==="ai"){runAI()}
-  else if(a==="submit"){submitForm()}
-  else if(a==="start"){const n=clone(d);n.phase="play";n.turn=n.players[Math.floor(Math.random()*n.players.length)].n;n.turnDeadline=Date.now()+WEEK;L(n,"🚀 המשחק התחיל! התור של "+n.turn);commit(cur,n)}
+  else if(a==="copy"){try{await navigator.clipboard.writeText(d.code);ping("הקוד הועתק")}catch(x){ping("הקוד: "+d.code)}}
+  else if(a==="pick"){fm.ex=b.dataset.id;render()}
+  else if(a==="addex"){tab="ex";render();window.scrollTo(0,0)}
+  else if(a==="newex")newEx();
+  else if(a==="submit")submitForm();
+  else if(a==="start"){const n=clone(d);n.phase="play";n.turn=n.players[Math.floor(Math.random()*n.players.length)].n;n.turnDeadline=Date.now()+n.cfg.turnH*H;L(n,"🚀 המשחק התחיל! התור של "+n.turn);commit(cur,n)}
+  else if(a==="startcd"){const n=clone(d);n.ch.dl=Date.now()+n.cfg.durH*H;L(n,"⏱ "+me+" הפעיל את הספירה לאחור – יש "+fmtH(n.cfg.durH)+" לבצע");commit(cur,n)}
   else if(a==="appeal"){const n=clone(d);n.appeal={by:me,votes:{}};L(n,"⚖️ "+me+" ביקש ערעור על ההדחה – כולם מצביעים");commit(cur,n)}
   else if(a==="vote"){const n=clone(d),y=b.dataset.v==="1";n.appeal.votes[me]=y;L(n,(y?"👍 ":"👎 ")+me+" הצביע "+(y?"בעד":"נגד")+" הערעור של "+n.appeal.by);commit(cur,n)}
+  else if(d&&d.host===me){
+    const n=clone(d);
+    if(a==="dur"){n.cfg[b.dataset.k]=+b.dataset.v;L(n,"⚙️ המנהל שינה זמן ל־"+fmtH(+b.dataset.v))}
+    else if(a==="kick"){const p=n.players.find(x=>x.n===b.dataset.n);p.out=true;L(n,"🚫 המנהל הדיח את "+p.n)}
+    else if(a==="unkick"){const p=n.players.find(x=>x.n===b.dataset.n);p.out=false;L(n,"↩️ המנהל החזיר את "+p.n)}
+    else if(a==="extend"){n.ch.dl+=24*H;L(n,"⏩ המנהל הארך את האתגר ב־24 שעות")}
+    else if(a==="skipturn"){n.skip=true}
+    else if(a==="endgame"){if(!confirm("לסיים את המשחק לכולם?"))return;n.phase="over";n.winner="";L(n,"🛑 המנהל סיים את המשחק")}
+    else return;
+    commit(cur,n);
+  }
 });
-
-async function shrink(src,w,h){const c=document.createElement("canvas"),k=Math.min(1,480/Math.max(w,h));c.width=w*k;c.height=h*k;c.getContext("2d").drawImage(src,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.65))}
-async function frames(file){
-  const url=URL.createObjectURL(file);
-  if(file.type.startsWith("image/")){const i=new Image();i.src=url;await i.decode();return{blobs:[await shrink(i,i.naturalWidth,i.naturalHeight)],dur:0}}
-  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.src=url;
-  await new Promise((a,b)=>{v.onloadedmetadata=a;v.onerror=b});
-  const dur=v.duration,N=10,out=[];
-  for(let i=0;i<N;i++){v.currentTime=dur*(i+.5)/N;await new Promise(r=>v.onseeked=r);out.push(await shrink(v,v.videoWidth,v.videoHeight))}
-  return{blobs:out,dur}
+document.addEventListener("input",e=>{const t=e.target;
+  if(t.id==="fq"){fm.q=t.value;$("#fres").innerHTML=resHtml(G())}
+  else if(t.id==="famt")fm.amt=t.value;
+  else if(t.id==="fnote")fm.note=t.value;
+  else if(t.id==="cq"){cq=t.value;$("#clist").innerHTML=listHtml()}
+  else if(t.id==="nxn")nx.n=t.value});
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.id==="ffile"&&t.files[0]){fm.file=t.files[0];fm.fname=t.files[0].name;render()}
+  else if(t.id==="nxu")nx.u=t.value;
+  else if(t.id==="nxc")nx.c=t.value;
+  else if(t.dataset.cfg||t.dataset.cap||t.dataset.cat)cfgChange(t)});
+function cfgChange(t){
+  t.blur();const d=clone(G());if(d.host!==ME())return;const cf=d.cfg;let l=t.dataset.l||"";
+  if(t.dataset.cap)cf.caps[t.dataset.cap]=Math.max(0,+t.value||0);
+  else if(t.dataset.cat){const k=t.dataset.cat;cf.cats=cf.cats.filter(x=>x!==k);if(t.checked)cf.cats.push(k);if(!cf.cats.length)cf.cats=[k];l="קטגוריות מותרות"}
+  else{const k=t.dataset.cfg,v=t.type==="checkbox"?t.checked:t.type==="number"?Math.max(1,+t.value||1):t.value;if(k==="title")d.title=String(v).slice(0,40);else cf[k]=v}
+  L(d,"⚙️ המנהל שינה: "+l);commit(cur,d);
 }
-document.addEventListener("input",e=>{if(e.target.id==="famt")fm.amt=e.target.value});
-document.addEventListener("change",e=>{const f=e.target;if(f.id==="fex"){fm.ex=f.value;render()}else if(f.id==="ffile"&&f.files[0]){fm.file=f.files[0];fm.fname=f.files[0].name;render()}});
-async function runAI(){
-  if(busy)return;const c=cur,g=data[c],creating=!g.ch;
-  if(!fm.file){msg="צרפו קודם סרטון או צילום מסך";return render()}
-  busy=true;msg="🧠 סופר… זה לוקח כמה שניות";render();
+async function newEx(){
+  const n=nx.n.trim();
+  if(n.length<2||n.length>40)return err("שם בין 2 ל־40 תווים");
+  if(ALL().some(x=>x.name.toLowerCase()===n.toLowerCase()))return err("האימון כבר קיים בקטלוג");
+  const id="c_"+Math.random().toString(36).slice(2,9),by=nm(cur)||defName;
+  const{error}=await sbc.from("exercises").insert({id,name:n,unit:nx.u,cat:nx.c,added_by:by});
+  if(error)return err(error.code==="23505"?"האימון כבר קיים":"שגיאה בהוספה: "+error.message);
+  custom.push({id,name:n,u:nx.u,cat:nx.c,by});nx.n="";err("✅ נוסף לקטלוג של כולם");
+}
+async function submitForm(){
+  if(busy)return;const c=cur,g=data[c],me=ME(),cf=g.cfg,creating=!g.ch,amt=parseFloat(fm.amt);let x=null;
+  if(creating){x=exById(fm.ex);
+    if(!x)return err("בחרו אימון");
+    if(!cf.cats.includes(x.cat))return err("הקטגוריה הזאת לא מותרת במשחק");
+    if(cf.norepeat&&g.lastEx===x.id)return err("אסור לחזור על אותו אימון ברצף");
+    const cap=cf.caps[x.u];if(!(amt>0))return err("הקלידו כמה עשיתם");
+    if(cap>0&&amt>cap)return err("המנהל הגביל ל־"+cap+" "+U[x.u]);
+  }else{if(!(amt>0))return err("הקלידו כמה עשיתם");if(amt<g.ch.amt)return err("צריך לפחות "+g.ch.amt+" "+U[g.ch.u])}
+  if(cf.proof&&!fm.file)return err("המנהל דורש הוכחה – צרפו קובץ");
+  busy=true;msg="⏳ שולח…";render();
   try{
-    const {blobs,dur}=await frames(fm.file);
-    const need=creating?"":`התרגיל הנדרש: ${g.ch.label} (${g.ch.ex}). אם התרגיל לא תואם החזר match=false.`;
-    const p=`אתה שופט במשחק כושר. מצורפות ${blobs.length} תמונות: ${dur?`פריימים במרווחים שווים מסרטון באורך ${dur.toFixed(1)} שניות. ספור חזרות מלאות או הערך זמן החזקה לפי הפריימים ואורך הסרטון.`:"תמונת סיכום אימון משעון או אפליקציה. קרא את המרחק או הזמן שמופיעים."} ${need}
-זהה את סוג האימון: pushups, situps, squats, plank, side_plank, running, swimming, cycling או other.
-יחידה: חזרות=reps, פלאנק=seconds, ריצה/אופניים=km, שחייה=meters (המר אם צריך).
-החזר JSON בלבד: {"ex":"...","amt":מספר,"unit":"reps|seconds|km|meters","match":true,"valid":true,"note":"משפט קצר בעברית"}. valid=false אם אי אפשר לזהות אימון אמיתי.`;
-    const r=await sample.json(p,{images:blobs});
-    if(!r||!r.valid||!(r.amt>0))throw new Error("לא הצלחתי לזהות אימון. "+(r&&r.note||""));
-    const ex=EX[r.ex]?r.ex:"other";
-    if(creating)fm.ex=ex;else if(r.match===false||ex!==g.ch.ex)throw new Error("זה לא התרגיל הנדרש ("+g.ch.label+"). "+(r.note||""));
-    fm.amt=String(Math.round(r.amt*10)/10);busy=false;
-    msg="🧠 זיהיתי "+fm.amt+" "+EX[ex][1]+". אפשר לתקן ולאשר. "+(r.note||"");
-  }catch(e){busy=false;msg="⚠️ "+(e.message||"שגיאה")}
-  render();
-}
-function submitForm(){
-  const c=cur,g=data[c],me=ME(),creating=!g.ch,amt=parseFloat(fm.amt);
-  if(!(amt>0)){msg="הקלידו כמה עשיתם";return render()}
-  const d=clone(g);
-  if(creating){const ex=fm.ex,label=EX[ex][0],unit=EX[ex][1];d.ch={by:me,ex,label,amt,unit,deadline:Date.now()+WEEK,done:[]};markDone(d,me);L(d,"💥 "+me+" חייב את כולם ב־"+amt+" "+unit+" "+label)}
-  else{if(amt<g.ch.amt){msg="צריך לפחות "+g.ch.amt+" "+g.ch.unit;return render()}markDone(d,me);L(d,"✅ "+me+" ביצע "+g.ch.label)}
-  fm.amt="";fm.file=null;fm.fname="";msg="";commit(c,d);
+    let proof=null;
+    if(fm.file){if(fm.file.size>50*1048576)throw new Error("הקובץ גדול מ־50MB");proof=await upload(c,fm.file)}
+    const d=clone(g);
+    if(creating){d.ch={by:me,ex:x.id,label:x.name,u:x.u,amt,note:fm.note.trim(),dl:cf.cd==="now"?Date.now()+cf.durH*H:null,created:Date.now(),done:[],subs:{}};d.lastEx=x.id;addSub(d,me,amt,proof);
+      L(d,"💥 "+me+" חייב את כולם ב־"+amt+" "+U[x.u]+" "+x.name+(d.ch.dl?"":" – הספירה לאחור תתחיל כשיופעל הכפתור"))}
+    else{addSub(d,me,amt,proof);L(d,"✅ "+me+" ביצע "+amt+" "+U[g.ch.u]+" "+g.ch.label)}
+    Object.assign(fm,{ex:"",q:"",amt:"",file:null,fname:"",note:""});busy=false;msg="";await commit(c,d);
+  }catch(e){busy=false;err("⚠️ "+(e.message||"שגיאה"))}
 }
 </script>
 </body>
